@@ -47,19 +47,37 @@ extension JellyfinClient {
 
     var authorizationHeaders: String {
         var rawFields = [
-            "DeviceId": configuration.deviceID,
-            "Device": configuration.deviceName,
-            "Client": configuration.client,
-            "Version": configuration.version,
+            ("Client", configuration.client),
+            ("Version", configuration.version),
+            ("DeviceId", configuration.deviceID),
+            ("Device", configuration.deviceName),
         ]
 
         if let accessToken {
-            rawFields["Token"] = accessToken
+            rawFields.append(("Token", accessToken))
         }
 
-        let fields = rawFields.map { "\($0.key)=\($0.value)" }
+        let fields = rawFields.map { "\($0.0)=\"\(AuthorizationHeaderValue.encode($0.1))\"" }
             .joined(separator: ", ")
 
         return "MediaBrowser \(fields)"
+    }
+}
+
+/// The server URL-decodes each value and splits fields on unquoted `,` and `=`
+/// (see `AuthorizationContext.GetParts` in jellyfin/jellyfin), so values are
+/// quoted and percent-encoded with the RFC 3986 unreserved set.
+private enum AuthorizationHeaderValue {
+
+    private static let allowedCharacters = CharacterSet(
+        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+    )
+
+    static func encode(_ value: String) -> String {
+        let normalized = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            .split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+            .joined(separator: " ")
+
+        return normalized.addingPercentEncoding(withAllowedCharacters: allowedCharacters) ?? ""
     }
 }

@@ -41,6 +41,9 @@ enum TestConnection {
         url: String = serverURL,
         deviceID: String = UUID().uuidString,
         accessToken: String? = nil,
+        client: String = "JellyfinSDKTests",
+        deviceName: String = "Tests",
+        version: String = TestConnection.version,
         requestTimeout: TimeInterval = 30,
         sessionConfiguration: URLSessionConfiguration = .default
     ) throws -> JellyfinClient {
@@ -51,8 +54,8 @@ enum TestConnection {
             configuration: .init(
                 url: #require(URL(string: url)),
                 accessToken: accessToken,
-                client: "JellyfinSDKTests",
-                deviceName: "Tests",
+                client: client,
+                deviceName: deviceName,
                 deviceID: "jellyfin-sdk-swift-\(deviceID)",
                 version: version
             ),
