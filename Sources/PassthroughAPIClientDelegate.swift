@@ -45,6 +45,10 @@ extension JellyfinClient {
         }
     }
 
+    private static let unreservedHeaderCharacters = CharacterSet(
+        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+    )
+
     var authorizationHeaders: String {
         var rawFields = [
             "DeviceId": configuration.deviceID,
@@ -57,8 +61,12 @@ extension JellyfinClient {
             rawFields["Token"] = accessToken
         }
 
-        let fields = rawFields.map { "\($0.key)=\($0.value)" }
-            .joined(separator: ", ")
+        let fields = rawFields.map { key, value in
+            let encoded = value.addingPercentEncoding(withAllowedCharacters: Self.unreservedHeaderCharacters)
+                ?? value.utf8.map { String(format: "%%%02X", $0) }.joined()
+            return "\(key)=\"\(encoded)\""
+        }
+        .joined(separator: ", ")
 
         return "MediaBrowser \(fields)"
     }
