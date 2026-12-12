@@ -7,10 +7,11 @@
 //
 
 import Foundation
+import Get
 
-/// Defines all possible methods for locking database access for concurrent queries.
-public enum DatabaseLockingBehaviorTypes: String, Codable, CaseIterable, Sendable {
-    case noLock = "NoLock"
-    case pessimistic = "Pessimistic"
-    case optimistic = "Optimistic"
+public extension Paths {
+    /// Gets encoding configuration.
+    static var getEncodingConfiguration: Request<EncodingOptionsDto> {
+        Request(path: "/System/Configuration/Encoding", method: "GET", id: "GetEncodingConfiguration")
+    }
 }

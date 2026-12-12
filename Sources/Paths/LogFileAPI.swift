@@ -9,6 +9,7 @@
 import Foundation
 import Get
 
+@available(*, deprecated, message: "Deprecated")
 public extension Paths {
     /// Upload a document.
     static func logFile(_ body: String? = nil) -> Request<ClientLogDocumentResponseDto> {

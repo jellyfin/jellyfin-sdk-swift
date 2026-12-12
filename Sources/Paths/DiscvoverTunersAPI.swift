@@ -11,7 +11,8 @@ import Get
 
 extension Paths {
     /// Discover tuners.
-    public static func discvoverTuners(isNewDevicesOnly: Bool? = nil) -> Request<[TunerHostInfo]> {
+    @available(*, deprecated, message: "Deprecated")
+    public static func discvoverTuners(isNewDevicesOnly: Bool? = nil) -> Request<Void> {
         Request(path: "/LiveTv/Tuners/Discvover", method: "GET", query: makeDiscvoverTunersQuery(isNewDevicesOnly), id: "DiscvoverTuners")
     }
 

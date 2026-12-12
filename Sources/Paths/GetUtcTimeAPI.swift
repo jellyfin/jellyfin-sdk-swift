@@ -9,6 +9,7 @@
 import Foundation
 import Get
 
+@available(*, deprecated, message: "Deprecated")
 public extension Paths {
     /// Gets the current UTC time.
     static var getUtcTime: Request<UtcTimeResponse> {

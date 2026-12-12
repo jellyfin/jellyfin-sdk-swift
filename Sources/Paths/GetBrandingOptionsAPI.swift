@@ -9,6 +9,7 @@
 import Foundation
 import Get
 
+@available(*, deprecated, message: "Deprecated")
 public extension Paths {
     /// Gets branding configuration.
     static var getBrandingOptions: Request<BrandingOptionsDto> {

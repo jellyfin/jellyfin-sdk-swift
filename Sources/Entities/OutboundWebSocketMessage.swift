@@ -63,11 +63,15 @@ public enum OutboundWebSocketMessage: Codable, Hashable, Sendable {
 
         case "LibraryChanged": self = try .libraryChangedMessage(container.decode(LibraryChangedMessage.self))
 
-        case "PackageInstallationCancelled": self = try .pluginInstallationCancelledMessage(container
-                .decode(PluginInstallationMessageInfo.self))
+        case "PackageInstallationCancelled": self = try .pluginInstallationCancelledMessage(
+                container
+                    .decode(PluginInstallationMessageInfo.self)
+            )
 
-        case "PackageInstallationCompleted": self = try .pluginInstallationCompletedMessage(container
-                .decode(PluginInstallationMessageInfo.self))
+        case "PackageInstallationCompleted": self = try .pluginInstallationCompletedMessage(
+                container
+                    .decode(PluginInstallationMessageInfo.self)
+            )
 
         case "PackageInstallationFailed": self = try .pluginInstallationFailedMessage(container.decode(PluginInstallationMessageInfo.self))
 

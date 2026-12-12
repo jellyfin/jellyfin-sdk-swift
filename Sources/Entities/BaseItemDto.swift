@@ -11,6 +11,8 @@ import Foundation
 /// This is strictly used as a data transfer object from the api layer.
 /// This holds information about a BaseItem in a format that is convenient for the client.
 public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
+    /// Gets or sets the number of streams currently open on the channel, including playback and active recordings.
+    public var activeStreamCount: Int?
     /// Gets or sets the air days.
     public var airDays: [DayOfWeek]?
     /// Gets or sets the air time.
@@ -157,7 +159,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
     public var mediaSources: [MediaSourceInfo]?
     /// Gets or sets the media streams.
     public var mediaStreams: [MediaStream]?
-    /// Media types.
+    /// Gets or sets the type of the media.
     public var mediaType: MediaType?
     /// Gets or sets the movie count.
     public var movieCount: Int?
@@ -277,7 +279,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
     public var trailerCount: Int?
     /// Gets or sets the trickplay manifest.
     public var trickplay: [String: [String: TrickplayInfoDto]]?
-    /// The base item kind.
+    /// Gets or sets the type.
     public var type: BaseItemKind?
     /// Gets or sets the user data for this item based on the user it's being requested for.
     public var userData: UserItemDataDto?
@@ -288,6 +290,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
     public var width: Int?
 
     public init(
+        activeStreamCount: Int? = nil,
         airDays: [DayOfWeek]? = nil,
         airTime: String? = nil,
         airsAfterSeasonNumber: Int? = nil,
@@ -444,6 +447,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
         videoType: VideoType? = nil,
         width: Int? = nil
     ) {
+        self.activeStreamCount = activeStreamCount
         self.airDays = airDays
         self.airTime = airTime
         self.airsAfterSeasonNumber = airsAfterSeasonNumber
@@ -603,6 +607,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: StringCodingKey.self)
+        self.activeStreamCount = try values.decodeIfPresent(Int.self, forKey: "ActiveStreamCount")
         self.airDays = try values.decodeIfPresent([DayOfWeek].self, forKey: "AirDays")
         self.airTime = try values.decodeIfPresent(String.self, forKey: "AirTime")
         self.airsAfterSeasonNumber = try values.decodeIfPresent(Int.self, forKey: "AirsAfterSeasonNumber")
@@ -762,6 +767,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
 
     public func encode(to encoder: Encoder) throws {
         var values = encoder.container(keyedBy: StringCodingKey.self)
+        try values.encodeIfPresent(activeStreamCount, forKey: "ActiveStreamCount")
         try values.encodeIfPresent(airDays, forKey: "AirDays")
         try values.encodeIfPresent(airTime, forKey: "AirTime")
         try values.encodeIfPresent(airsAfterSeasonNumber, forKey: "AirsAfterSeasonNumber")
