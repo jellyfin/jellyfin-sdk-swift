@@ -10,8 +10,8 @@ import Foundation
 import Get
 
 public extension Paths {
-    /// Updates named configuration.
-    static func updateNamedConfiguration(key: String, _ body: AnyJSON) -> Request<Void> {
-        Request(path: "/System/Configuration/\(key)", method: "POST", body: body, id: "UpdateNamedConfiguration")
+    /// Gets metadata configuration.
+    static var getMetadataConfiguration: Request<MetadataConfigurationDto> {
+        Request(path: "/System/Configuration/Metadata", method: "GET", id: "GetMetadataConfiguration")
     }
 }

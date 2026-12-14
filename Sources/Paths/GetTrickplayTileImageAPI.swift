@@ -10,17 +10,17 @@ import Foundation
 import Get
 
 extension Paths {
-    /// Gets a trickplay tile image.
-    public static func getTrickplayTileImage(itemID: String, width: Int, index: Int, mediaSourceID: String? = nil) -> Request<Data> {
+    /// Gets a trick play tile image.
+    public static func getTrickPlayTileImage(itemID: String, width: Int, index: Int, mediaSourceID: String? = nil) -> Request<Data> {
         Request(
-            path: "/Videos/\(itemID)/Trickplay/\(width)/\(index).jpg",
+            path: "/Videos/\(itemID)/TrickPlay/\(width)/\(index).jpg",
             method: "GET",
-            query: makeGetTrickplayTileImageQuery(mediaSourceID),
-            id: "GetTrickplayTileImage"
+            query: makeGetTrickPlayTileImageQuery(mediaSourceID),
+            id: "GetTrickPlayTileImage"
         )
     }
 
-    private static func makeGetTrickplayTileImageQuery(_ mediaSourceID: String?) -> [(String, String?)] {
+    private static func makeGetTrickPlayTileImageQuery(_ mediaSourceID: String?) -> [(String, String?)] {
         let encoder = URLQueryEncoder()
         encoder.encode(mediaSourceID, forKey: "mediaSourceId")
         return encoder.items

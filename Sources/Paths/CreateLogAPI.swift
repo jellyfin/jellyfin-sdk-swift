@@ -10,8 +10,8 @@ import Foundation
 import Get
 
 public extension Paths {
-    /// Gets a named configuration.
-    static func getNamedConfiguration(key: String) -> Request<Data> {
-        Request(path: "/System/Configuration/\(key)", method: "GET", id: "GetNamedConfiguration")
+    /// Upload a log file from a client or other service. Useful to allow developers to debug issues without invasive log collection.
+    static func createLog(_ body: String? = nil) -> Request<ClientLogDocumentResponseDto> {
+        Request(path: "/System/Logs", method: "POST", body: body, id: "CreateLog")
     }
 }
